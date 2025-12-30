@@ -1,0 +1,49 @@
+{# templates/experience/new.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter une expérience{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1 class="page-admin-title"><i class="fas fa-plus-circle me-2"></i>Ajouter une nouvelle expérience</h1>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            {{ form_start(form) }}
+                <div class="mb-3">
+                    {{ form_label(form.title) }}
+                    {{ form_widget(form.title, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(form.title) }}
+                </div>
+                <div class="mb-3">
+                    {{ form_label(form.company) }}
+                    {{ form_widget(form.company, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(form.company) }}
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        {{ form_label(form.startdate) }}
+                        {{ form_widget(form.startdate, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(form.startdate) }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        {{ form_label(form.endate) }}
+                        {{ form_widget(form.endate, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(form.endate) }}
+                    </div>
+                </div>
+                <div class="mb-3">
+                    {{ form_label(form.description) }}
+                    {{ form_widget(form.description, {'attr': {'class': 'form-control', 'rows': 5}}) }}
+                    {{ form_errors(form.description) }}
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-success btn-icon-text"><i class="fas fa-check me-2"></i>Ajouter l'expérience</button>
+                    <a href="{{ path('experience_index') }}" class="btn btn-secondary ms-2 btn-icon-text"><i class="fas fa-times me-2"></i>Annuler</a>
+                </div>
+            {{ form_end(form) }}
+        </div>
+    </div>
+</div>
+{% endblock %}

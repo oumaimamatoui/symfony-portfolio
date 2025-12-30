@@ -1,0 +1,71 @@
+{# templates/competence/edit.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier la Compétence : {{ competence.name }}{% endblock %}
+
+{% block page_title %}
+    Modifier la compétence : {{ competence.name }}
+{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            {# Afficher les erreurs globales du formulaire en haut (ceci inclut l'erreur CSRF) #}
+            {{ form_errors(form) }} 
+
+            {# --- DÉBUT DU FORMULAIRE DE MODIFICATION --- #}
+            {{ form_start(form, {'attr': {'class': 'needs-validation', 'novalidate': 'novalidate'}}) }}
+                <div class="mb-3">
+                    {{ form_label(form.name) }}
+                    {{ form_widget(form.name, {'attr': {'class': 'form-control' ~ (form.name.vars.valid ? '' : ' is-invalid')}}) }}
+                    <div class="invalid-feedback">
+                        {{ form_errors(form.name) }}
+                    </div>
+                </div>
+                <div class="mb-3">
+                    {{ form_label(form.experience) }}
+                    {{ form_widget(form.experience, {'attr': {'class': 'form-control' ~ (form.experience.vars.valid ? '' : ' is-invalid')}}) }}
+                    <div class="invalid-feedback">
+                        {{ form_errors(form.experience) }}
+                    </div>
+                </div>
+                <div class="mb-3">
+                    {{ form_label(form.icon) }}
+                    {{ form_widget(form.icon, {'attr': {'class': 'form-control' ~ (form.icon.vars.valid ? '' : ' is-invalid')}}) }}
+                    {% if form.icon.vars.help %}
+                        <small class="form-text text-muted">{{ form.icon.vars.help|raw }}</small>
+                    {% endif %}
+                    <div class="invalid-feedback">
+                        {{ form_errors(form.icon) }}
+                    </div>
+                </div>
+                
+                <div class="mt-4"> {# Les boutons du formulaire de modification #}
+                    <button type="submit" class="btn btn-primary btn-icon-text">
+                        <i class="fas fa-save me-2"></i>Enregistrer les modifications
+                    </button>
+                    <a href="{{ path('competence_index') }}" class="btn btn-secondary ms-2 btn-icon-text">
+                        <i class="fas fa-times me-2"></i>Annuler
+                    </a>
+                </div>
+            {{ form_end(form) }} {# --- FIN DU FORMULAIRE DE MODIFICATION --- #}
+
+            {# --- FORMULAIRE DE SUPPRESSION - PLACÉ EN DEHORS ET APRÈS LE FORMULAIRE DE MODIFICATION --- #}
+                      {# --- FORMULAIRE DE SUPPRESSION - PLACÉ EN DEHORS ET APRÈS LE FORMULAIRE DE MODIFICATION --- #}
+            {% if competence.id is defined and competence.id is not null %}
+                <div class="mt-4 pt-3 border-top d-flex justify-content-end"> {# Div séparée pour le bouton de suppression, aligné à droite #}
+                     {{ include('common/_delete_form.html.twig', {
+                        'route_name': 'competence_delete',
+                        'entity_id': competence.id,
+                        'entity_name': 'la compétence "' ~ competence.name ~ '"',
+                        'button_class': 'btn btn-danger btn-icon-text', 
+                        'button_label': 'Supprimer', 
+                        'icon_class': 'fas fa-trash-alt me-2' 
+                    }) }}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

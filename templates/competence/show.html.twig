@@ -1,0 +1,70 @@
+{# templates/competence/show.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Détails de la Compétence: {{ competence.name }}{% endblock %}
+
+{% block page_title %}
+    <i class="fas fa-cogs me-2"></i>Détails de la Compétence : {{ competence.name }}
+{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header">
+            <h5 class="mb-0">Informations sur la compétence</h5>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered">
+                <tbody>
+                    <tr>
+                        <th style="width: 25%;">ID</th>
+                        <td>{{ competence.id }}</td>
+                    </tr>
+                    <tr>
+                        <th>Nom</th>
+                        <td>{{ competence.name }}</td>
+                    </tr>
+                    <tr>
+                        <th>Niveau/Expérience</th>
+                        <td>{{ competence.experience|default('N/A') }}</td>
+                    </tr>
+                    <tr>
+                        <th>Icône (classe CSS)</th>
+                        <td>{{ competence.icon|default('N/A') }}</td>
+                    </tr>
+                    <tr>
+                        <th>Aperçu Icône</th>
+                        <td class="icon-preview"><i class="fas {{ competence.icon|default('fa-question-circle') }}"></i></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="card-footer d-flex justify-content-between align-items-center">
+            <div>
+                <a href="{{ path('competence_edit', {'id': competence.id}) }}" class="btn btn-primary btn-icon-text">
+                    <i class="fas fa-edit me-2"></i>Modifier
+                </a>
+                <a href="{{ path('competence_index') }}" class="btn btn-secondary ms-2 btn-icon-text">
+                    <i class="fas fa-list me-2"></i>Retour à la liste
+                </a>
+            </div>
+            {# Optional: Delete form directly on show page, similar to edit page #}
+            {% if competence.id is defined and competence.id is not null %}
+                {{ include('common/_delete_form.html.twig', {
+                    'route_name': 'competence_delete',
+                    'entity_id': competence.id,
+                    'entity_name': 'la compétence "' ~ competence.name ~ '"'
+                }) }}
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+    .icon-preview {
+        font-size: 1.5rem;
+        min-width: 30px;
+        text-align: left; /* Or center, depending on preference */
+    }
+</style>
+{% endblock %}

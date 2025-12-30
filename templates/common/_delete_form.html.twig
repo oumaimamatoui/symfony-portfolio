@@ -1,0 +1,8 @@
+{# templates/common/_delete_form.html.twig #}
+<form method="post" action="{{ path(route_name, {'id': entity_id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer {{ entity_name|default('cet élément') }} ?');" style="display: inline-block;">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ entity_id) }}">
+    <button type="submit" class="{{ button_class|default('btn btn-danger btn-sm') }}">
+        {% if icon_class is defined and icon_class is not null %}<i class="{{ icon_class }}"></i>{% endif %}
+        {{ button_label|default('Supprimer') }}
+    </button>
+</form>

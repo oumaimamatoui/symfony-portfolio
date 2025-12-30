@@ -1,0 +1,67 @@
+{# templates/experience/edit.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier l'expérience{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1 class="page-admin-title"><i class="fas fa-edit me-2"></i>Modifier l'expérience : {{ experience.title }}</h1>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            {# Display global form errors at the top (includes CSRF errors) #}
+            {{ form_errors(form) }}
+
+            {# --- START OF EDIT FORM --- #}
+            {{ form_start(form) }}
+                 <div class="mb-3">
+                    {{ form_label(form.title) }}
+                    {{ form_widget(form.title, {'attr': {'class': 'form-control' ~ (form.title.vars.valid ? '' : ' is-invalid')}}) }}
+                    <div class="invalid-feedback">{{ form_errors(form.title) }}</div>
+                </div>
+                <div class="mb-3">
+                    {{ form_label(form.company) }}
+                    {{ form_widget(form.company, {'attr': {'class': 'form-control' ~ (form.company.vars.valid ? '' : ' is-invalid')}}) }}
+                    <div class="invalid-feedback">{{ form_errors(form.company) }}</div>
+                </div>
+                 <div class="row">
+                    <div class="col-md-6 mb-3">
+                        {{ form_label(form.startdate) }}
+                        {{ form_widget(form.startdate, {'attr': {'class': 'form-control' ~ (form.startdate.vars.valid ? '' : ' is-invalid')}}) }}
+                        <div class="invalid-feedback">{{ form_errors(form.startdate) }}</div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        {{ form_label(form.endate) }}
+                        {{ form_widget(form.endate, {'attr': {'class': 'form-control' ~ (form.endate.vars.valid ? '' : ' is-invalid')}}) }}
+                        <div class="invalid-feedback">{{ form_errors(form.endate) }}</div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    {{ form_label(form.description) }}
+                    {{ form_widget(form.description, {'attr': {'class': 'form-control' ~ (form.description.vars.valid ? '' : ' is-invalid'), 'rows': 5}}) }}
+                    <div class="invalid-feedback">{{ form_errors(form.description) }}</div>
+                </div>
+                
+                <div class="mt-4"> {# Buttons for the edit form #}
+                    <button type="submit" class="btn btn-primary btn-icon-text"><i class="fas fa-save me-2"></i>Enregistrer les modifications</button>
+                    <a href="{{ path('experience_index') }}" class="btn btn-secondary ms-2 btn-icon-text"><i class="fas fa-times me-2"></i>Annuler</a>
+                </div>
+            {{ form_end(form) }} {# --- END OF EDIT FORM --- #}
+
+            {# --- DELETE FORM - PLACED OUTSIDE AND AFTER THE EDIT FORM --- #}
+            {% if experience.id is defined and experience.id is not null %}
+                <div class="mt-4 pt-3 border-top d-flex justify-content-end">
+                    {{ include('common/_delete_form.html.twig', {
+                        'route_name': 'experience_delete', 
+                        'entity_id': experience.id, 
+                        'entity_name': 'cette expérience "' ~ experience.title ~ '"',
+                        'button_class': 'btn btn-danger btn-icon-text',
+                        'button_label': 'Supprimer',
+                        'icon_class': 'fas fa-trash-alt me-2'
+                    }) }}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

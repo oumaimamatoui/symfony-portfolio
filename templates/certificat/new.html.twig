@@ -1,0 +1,31 @@
+{# templates/certificat/new.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter un Certificat{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1 class="page-admin-title"><i class="fas fa-plus-circle me-2"></i>Ajouter un nouveau Certificat</h1>
+
+     <div class="card shadow-sm">
+        <div class="card-body">
+            {{ form_start(form) }}
+                <div class="mb-3">
+                    {{ form_label(form.titre) }}
+                    {{ form_widget(form.titre, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(form.titre) }}
+                </div>
+                <div class="mb-3">
+                    {{ form_label(form.dateObtention) }}
+                    {{ form_widget(form.dateObtention, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(form.dateObtention) }}
+                </div>
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-success btn-icon-text"><i class="fas fa-check me-2"></i>Ajouter le certificat</button>
+                    <a href="{{ path('certificat_index') }}" class="btn btn-secondary ms-2 btn-icon-text"><i class="fas fa-times me-2"></i>Annuler</a>
+                </div>
+            {{ form_end(form) }}
+        </div>
+    </div>
+</div>
+{% endblock %}

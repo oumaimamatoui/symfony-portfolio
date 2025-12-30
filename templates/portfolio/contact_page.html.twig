@@ -1,0 +1,221 @@
+{# templates/portfolio/contact_page.html.twig #}
+{% extends 'base.html.twig' %} 
+
+{% block title %}Contactez Oumayma Matoui{% endblock %}
+
+{% block head_stylesheets %}
+    {{ parent() }}
+    {# Styles specific to the contact page, if any, that need to be in <head> #}
+{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }} 
+    <style>
+        /* :root variables will inherit from base_portfolio.html.twig */
+        /* --primary-color, --primary-dark, --primary-rgb etc. will use portfolio theme colors */
+        
+        .contact-page-wrapper {
+            padding-top: 3rem; 
+            padding-bottom: 4rem;
+            background-color: var(--custom-background-alt, #F8F9FA); /* Match portfolio section bg */
+        }
+        .contact-page-section {
+            padding: 2.5rem 1.5rem;
+            max-width: 768px; 
+            margin: 0 auto;
+            background-color: var(--custom-card-bg); /* Use themed card background */
+            border-radius: var(--custom-card-border-radius, 0.6rem); /* Themed border radius */
+            box-shadow: var(--custom-card-shadow); 
+        }
+
+        .contact-page-title {
+            font-family: var(--custom-font-primary);
+            font-size: clamp(2rem, 5vw, 2.8rem); 
+            font-weight: 700;
+            color: var(--bs-dark); /* Use themed dark text */
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        .contact-page-title i { 
+            margin-right: 0.5rem;
+            color: var(--bs-primary); /* Use themed primary color */
+        }
+        .contact-page-intro {
+            text-align: center;
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            color: #555;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+      
+        .contact-form .form-group, .contact-form .mb-3 { /* Support for Bootstrap 5 mb-3 */
+            margin-bottom: 1.75rem;
+        }
+        /* Labels are shown by default for this form instance (ContactFormType show_labels: true) */
+        .contact-form label {
+            display: block;
+            font-family: var(--custom-font-primary);
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+            font-size: 0.95rem;
+            color: var(--bs-dark);
+        }
+      
+        .contact-form input[type="text"],
+        .contact-form input[type="email"],
+        .contact-form textarea {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            border: 1px solid #ced4da;
+            border-radius: var(--custom-card-border-radius-sm, 0.3rem); /* themed radius */
+            font-family: var(--custom-font-secondary);
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #495057; 
+            background-color: #fff;
+            background-clip: padding-box;
+            transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .contact-form input[type="text"]::placeholder,
+        .contact-form input[type="email"]::placeholder,
+        .contact-form textarea::placeholder {
+            color: #6c757d; 
+            opacity: 1;
+        }
+        .contact-form input[type="text"]:focus,
+        .contact-form input[type="email"]:focus,
+        .contact-form textarea:focus {
+            color: #495057;
+            background-color: #fff;
+            border-color: var(--bs-primary);
+            outline: 0;
+            box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25);
+        }
+        
+        /* Bootstrap 5 handles .is-invalid styling with form_theme */
+        .contact-form .invalid-feedback { 
+            display: block; 
+            color: var(--bs-danger, #dc3545);
+            font-size: 0.875em;
+            margin-top: .25rem;
+        }
+        .contact-form .invalid-feedback ul { list-style: none; padding: 0; margin: 0; }
+        .contact-form .invalid-feedback ul li::before {
+            content: "\f071"; 
+            font-family: "Font Awesome 6 Free"; 
+            font-weight: 900; margin-right: 0.5em; font-size: 0.8em;
+        }
+       
+        .btn-submit-contact-page {
+            background-color: var(--bs-primary);
+            color: var(--custom-text-light);
+            font-family: var(--custom-font-primary);
+            font-weight: 600;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: var(--custom-card-border-radius-md, 0.6rem); /* themed radius */
+            cursor: pointer;
+            transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+            font-size: 1.1rem;
+            display: inline-flex; 
+            align-items: center;
+            justify-content: center;
+            text-decoration: none; 
+            box-shadow: 0 4px 6px rgba(50,50,93,.11), 0 1px 3px rgba(0,0,0,.08);
+        }
+        .btn-submit-contact-page:hover,
+        .btn-submit-contact-page:focus {
+            background-color: var(--bs-primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 14px rgba(50,50,93,.1), 0 3px 6px rgba(0,0,0,.08);
+            color: var(--custom-text-light); 
+            outline: none;
+        }
+        .btn-submit-contact-page i {
+            margin-left: 0.75rem;
+            font-size: 0.9em;
+        }
+        .form-submit-container { 
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        .flash-message-standalone { /* For flash messages specific to this page's layout */
+            margin: 0 auto 2rem auto; 
+            max-width: 90%; 
+            border-radius: var(--custom-card-border-radius-sm, 0.3rem); /* themed radius */
+            border-width: 0; 
+            border-left-width: 5px !important; 
+            padding: 1rem 1.25rem;
+            font-weight: 500;
+        }
+        .alert-success.flash-message-standalone { border-left-color: #198754 !important; background-color: #d1e7dd; color: #0f5132;}
+        .alert-danger.flash-message-standalone  { border-left-color: #dc3545 !important; background-color: #f8d7da; color: #842029;}
+    </style>
+{% endblock %}
+
+{% block body_content %}
+<div class="contact-page-wrapper">
+    <section class="contact-page-section">
+        <h1 class="contact-page-title"><i class="fas fa-envelope-open-text"></i>Contactez-moi</h1>
+        <p class="contact-page-intro">
+            Une question, une proposition de projet ou simplement envie de discuter ?<br>
+            Remplissez le formulaire ci-dessous et je vous répondrai dès que possible.
+        </p>
+
+        {# Flash messages specifically for this page's layout, if different from global flash container #}
+        {% for type, messages in app.flashes %}
+            {% for message in messages %}
+                <div class="alert alert-{{ type }} text-center flash-message-standalone" role="alert">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endfor %}
+     
+        {% if contactPageForm is defined %}
+            {# Using Bootstrap 5 layout for Symfony forms #}
+            {% form_theme contactPageForm 'bootstrap_5_layout.html.twig' %}
+            
+            {{ form_start(contactPageForm, {'attr': {'class': 'contact-form needs-validation', 'novalidate': 'novalidate'}}) }}
+                
+                {{ form_row(contactPageForm.name) }}
+                {{ form_row(contactPageForm.email) }}
+                {{ form_row(contactPageForm.subject) }}
+                {{ form_row(contactPageForm.message, {'attr': {'rows': 6 }}) }}
+
+                <div class="form-submit-container">
+                    <button type="submit" class="btn-submit-contact-page">
+                        Envoyer le Message <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            {{ form_end(contactPageForm) }}
+        {% else %}
+            <p class="text-danger text-center">Le formulaire de contact n'est pas disponible pour le moment.</p>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}
+
+{% block body_javascripts %} 
+    {{ parent() }}
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Specific JS for the contact page, if any.
+            // The flash message auto-hide from base_portfolio.html.twig might cover this,
+            // but if you need different behavior for these specific flash messages:
+            const standaloneFlashMessages = document.querySelectorAll('.flash-message-standalone');
+            standaloneFlashMessages.forEach(function(flashMessage, index) {
+                setTimeout(() => {
+                    flashMessage.style.transition = 'opacity 0.5s ease, transform 0.5s ease'; 
+                    flashMessage.style.opacity = '0';
+                    flashMessage.style.transform = 'translateY(-20px)';
+                    setTimeout(function() {
+                        flashMessage.remove();
+                    }, 500); 
+                }, 7000 + index * 300); 
+            });
+        });
+    </script>
+{% endblock %}

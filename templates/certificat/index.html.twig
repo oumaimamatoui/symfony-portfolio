@@ -1,0 +1,159 @@
+{# templates/certificat/index.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des Certificats{% endblock %} {# Titre générique pour la page de liste #}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        .certificat-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+            border-radius: 0.25rem;
+            overflow: hidden;
+            font-size: 0.9rem;
+        }
+        .certificat-table th {
+            background-color: var(--admin-primary-color, #007bff); /* Added fallback color */
+            color: white;
+            padding: 0.75rem 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+        .certificat-table td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid #dee2e6;
+            vertical-align: middle;
+        }
+        .certificat-table tr:nth-child(even) td {
+            background-color: #f8f9fa;
+        }
+        .certificat-table tr:hover td {
+            background-color: #e9ecef;
+        }
+        .certificat-table tr:last-child td {
+            border-bottom: none;
+        }
+        .no-data-message {
+            color: #6c757d;
+            font-style: italic;
+            padding: 1.5rem;
+            text-align: center;
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: .25rem;
+            margin-top: 1rem;
+        }
+        .actions-cell a, .actions-cell form button {
+            /* margin-right: 0.5rem; Default margin provided by Bootstrap's .ms-1 can also be used */
+        }
+         .actions-cell .btn-sm {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.8rem;
+        }
+        @media (max-width: 768px) {
+            .certificat-table thead {
+                display: none;
+            }
+            .certificat-table, .certificat-table tbody, .certificat-table tr, .certificat-table td {
+                display: block;
+                width: 100%;
+            }
+            .certificat-table tr {
+                margin-bottom: 1rem;
+                border: 1px solid #dee2e6;
+                border-radius: .25rem;
+            }
+            .certificat-table td {
+                text-align: right;
+                padding-left: 50%;
+                position: relative;
+                border-bottom: 1px solid #e9ecef;
+            }
+             .certificat-table td:last-child {
+                border-bottom: 0;
+            }
+            .certificat-table td::before {
+                content: attr(data-label);
+                position: absolute;
+                left: 0.75rem;
+                width: 45%;
+                padding-right: 0.5rem;
+                font-weight: bold;
+                text-align: left;
+            }
+             /* Ensure actions stack nicely on mobile */
+            .actions-cell.d-flex {
+                flex-wrap: wrap; /* Allow actions to wrap */
+                justify-content: flex-end; /* Align to the right when wrapped */
+            }
+            .actions-cell.d-flex > * { /* Add bottom margin to wrapped items */
+                margin-left: 0 !important; /* Override ms-1 for wrapped items to avoid double margin on left */
+                margin-right: 0.5rem; /* Keep right margin for spacing between items in a row */
+                margin-bottom: 0.25rem; 
+            }
+            .actions-cell.d-flex > *:last-child {
+                margin-bottom: 0;
+                margin-right: 0; /* No right margin for the very last item */
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="page-admin-title mb-0"><i class="fas fa-certificate me-2"></i>Liste des Certificats</h1>
+        <a href="{{ path('certificat_new') }}" class="btn btn-success btn-icon-text"><i class="fas fa-plus me-2"></i>Ajouter</a>
+    </div>
+
+    {% for type, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="alert alert-{{ type }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    {% endfor %}
+
+    <table class="certificat-table">
+        <thead>
+            <tr>
+                <th>Titre</th>
+                <th>Date d'obtention</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% if certificats is not empty %}
+            {% for certificat in certificats %} {# La variable 'certificat' (singulier) est définie ICI #}
+            <tr>
+                <td data-label="Titre">{{ certificat.titre }}</td>
+                <td data-label="Date d'obtention">{{ certificat.dateObtention ? certificat.dateObtention|date('d/m/Y') : 'N/A' }}</td>
+                <td data-label="Actions" class="actions-cell d-flex align-items-center">
+                     <a href="{{ path('certificat_show', {'id': certificat.id}) }}" class="btn btn-sm btn-outline-info" title="Voir"><i class="fas fa-eye"></i></a>
+                     <a href="{{ path('certificat_edit', {'id': certificat.id}) }}" class="btn btn-sm btn-outline-primary ms-1" title="Modifier"><i class="fas fa-edit"></i></a>
+                     <span class="ms-1">
+                         {{ include('common/_delete_form.html.twig', {
+                             'route_name': 'certificat_delete', 
+                             'entity_id': certificat.id, 
+                             'entity_name': 'ce certificat "' ~ certificat.titre ~ '"'
+                         }) }}
+                     </span>
+                </td>
+            </tr>
+            {% endfor %}
+        {% else %}
+            <tr>
+                <td colspan="3" class="text-center py-4">Aucun certificat trouvé.</td>
+            </tr>
+        {% endif %}
+        </tbody>
+    </table>
+     {% if certificats is empty %}
+        <p class="no-data-message">Vous n'avez pas encore ajouté de certificats. <a href="{{ path('certificat_new') }}">Commencez par en ajouter un !</a></p>
+    {% endif %}
+</div>
+{% endblock %}
